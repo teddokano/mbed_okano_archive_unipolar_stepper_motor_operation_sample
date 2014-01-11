@@ -1,7 +1,7 @@
 //  stepper motor operation sample (learn it step by step).
 //  showing how to control a unipolar stepper motor by mbed digital output ports.
 //
-//  version 5 : Smaller loop using array index
+//  version 6 : 2-phase drive
 
 #include "mbed.h"
 
@@ -9,7 +9,11 @@ BusOut      motor_out( p26, p25, p24, p23 );
 
 #define     INTERVAL    0.01
 
-char        pattern[]   = { 1, 2, 4, 8 };
+//  1-phase drive pattern
+//  char        pattern[]   = { 1, 2, 4, 8 };       
+
+//  2-phase drive pattern
+char        pattern[]   = { 0x3, 0x6, 0xC, 0x9 };
 
 int main()
 {
